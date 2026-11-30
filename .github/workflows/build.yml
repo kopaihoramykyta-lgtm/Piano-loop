@@ -8,6 +8,9 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: unzip -o PianoLoop-project.zip -d project
+      - name: Fix microphone
+        run: |
+          sed -i 's|<application |<uses-permission android:name="android.permission.MODIFY_AUDIO_SETTINGS"/><application |' project/app/src/main/AndroidManifest.xml
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
